@@ -1,79 +1,65 @@
-export type WorkItem = {
-  company: string;
-  role: string;
-  period: string;
-  project: string;
-  problem: string;
-  did: string[];
-  result?: string;
-};
-
-export const featuredWork: WorkItem[] = [
+export const work = [
   {
+    id: "connexioh",
     company: "코넥시오에이치",
-    role: "백엔드 엔지니어",
+    role: "백엔드 개발자",
     period: "2024.05 – 현재",
-    project: "매모판 · 스마트스토어 셀러 분석 SaaS",
-    problem:
-      "외부 의존으로 돌아가던 스마트스토어 분석 솔루션을 자체 서비스로 내재화하면서, 떠난 DevOps 공백과 문서 없는 레거시까지 해결해야 했다.",
-    did: [
-      "기존 Node.js 서비스를 내재화하며 헥사고날 아키텍처(Spring Boot · JPA · QueryDSL)로 재설계·포팅, 백엔드 API 직접 구현",
-      "상품 동기화 파이프라인 + Airflow ETL 신규 구축",
-      "DB 운영을 직접 수행 (DBA 겸임 — autovacuum·파티션·인덱스 튜닝)",
-    ],
-    result:
-      "내재화 서비스 2025.07 런칭 후 약 10개월 무중단 운영, 약 2.9TB 운영 DB를 직접 DBA로 관리, 인프라 비용 약 40% 절감, 기획~DBA 전 영역 주도.",
+    project: "memopan",
+    summary: "매모판을 네이버 스마트스토어센터에 내재화하며 동료와 Java·Spring Boot 백엔드를 구축했습니다. 2025년 9월부터 판매자용 API와 상품 적재·분석 워커, ETL 개발과 운영을 주도했고 AWS EKS 배포와 복구 판단까지 맡았습니다.",
   },
   {
+    id: "baropharm",
     company: "바로팜",
-    role: "백엔드 엔지니어",
+    role: "백엔드 개발자",
     period: "2022.08 – 2023.11",
-    project: "의약품 주문 통합 플랫폼",
-    problem:
-      "상품 전시 영역 백엔드와, 이를 운영·판매하기 위한 관리자·파트너·세일즈 도구가 함께 필요했다.",
-    did: [
-      "상품 전시 백엔드 API(Python Django) 개발·운영",
-      "전시영역 관리자·파트너·세일즈 페이지(Next.js) 개발",
-      "코드레벨 최적화 및 리팩토링 다수 수행",
-    ],
+    project: "baropharm",
+    summary: "의약품 주문 플랫폼의 상품 전시 영역을 맡아 Django API를 설계·운영하고 Next.js로 전시 관리와 파트너·영업 업무에 쓰는 도구를 개발했습니다.",
   },
   {
+    id: "lifip",
+    company: "라이픽",
+    role: "데이터 엔지니어",
+    period: "2022.06 – 2022.07",
+    summary: "검색·데이터 파트에서 데이터 처리와 조회를 위한 시스템을 설계·개발하고 운영했습니다.",
+  },
+  {
+    id: "nolbal",
     company: "놀이의발견",
-    role: "플랫폼실 백엔드파트 · 파트장",
+    role: "백엔드 개발자 · 파트장",
     period: "2020.10 – 2022.06",
-    project: "O2O 키즈플랫폼",
-    problem:
-      "전사 Admin·CRM이 jQuery 레거시였고, 데이터 기반 의사결정과 백엔드 파트 운영을 동시에 끌고 가야 했다.",
-    did: [
-      "백엔드파트 파트장으로 매니지먼트",
-      "jQuery 레거시 → React 마이그레이션, CRM·전사 관리자 개발(Django REST)",
-      "컨테이너 기반 빌드·배포 자동화 구축 참여",
-      "마케팅 성과측정 파이프라인·퍼널 분석 RAW 수집/가공, 전사 BI(QuickSight) 개선, 지역기반 추천 모델 개발",
-    ],
+    project: "nolbal",
+    summary: "CRM과 전사 관리자 API를 개발하고 기존 관리 화면을 React로 전환했습니다. 2021년 6월부터 파트장을 맡았고, 2022년 상반기에는 데이터 엔지니어를 겸했습니다.",
   },
   {
+    id: "algorlab",
     company: "알고랩",
-    role: "개발팀 · 선임",
+    role: "개발팀 선임",
     period: "2019.07 – 2020.10",
-    project: "라스트마일 물류 웹서비스",
-    problem: "라스트마일 물류 웹서비스를 개발하고 운영해야 했다.",
-    did: [
-      "Django REST·GraphQL(Hasura) 개발",
-      "Vue·React 사용자/관리자 페이지 개발",
-      "Sanic·Peewee 마이크로서비스 개발",
-      "AWS 운영(EC2 docker, RDS, CodePipeline, S3, CloudFront, ELK)",
-    ],
+    project: "algolab",
+    summary: "라스트마일 물류 서비스 알고퀵에서 REST·GraphQL API와 Python 마이크로서비스를 개발했습니다. AWS에서 컨테이너와 데이터베이스도 운영했습니다.",
+  },
+  {
+    id: "sysmate",
+    company: "시스메이트",
+    role: "솔루션사업부 개발자",
+    period: "2019.02 – 2019.07",
+    project: "sysmate",
+    summary: "디지털 사이니지 솔루션의 Django 백엔드와 React 관리 화면을 개발하고, 시설에 맞춰 키오스크용 웹 화면을 제작했습니다.",
+  },
+  {
+    id: "dplatform",
+    company: "디플랫폼",
+    role: "연구원",
+    period: "2018.06 – 2019.01",
+    project: "malinfo",
+    summary: "한국인터넷진흥원과 협업한 사이버 위협 정보 연구 과제에 참여했습니다. Python 수집기를 개발하고 Linux에서 수집 시스템을 운영했습니다.",
   },
 ];
 
-export const otherWork: string[] = [
-  "라이픽 · 데이터 엔지니어 (2022.06–07) — 올인원 QOL 플랫폼 데이터 처리·조회 시스템 설계·개발",
-  "시스메이트 · 솔루션사업부 (2019.02–07) — 디지털사이니지 웹 빌더·맞춤형 키오스크 웹 개발 (Django/React)",
-  "디플랫폼 · 연구원 (2018.06–2019.01) — CTI 정보보안 위협정보 수집·분석·공유 시스템 (KISA 협업)",
-];
+export const disclosure = "https://kind.krx.co.kr/external/2022/03/10/000787/20220310001800/00591.htm";
 
-export const education: string[] = [
-  "2017.12 – 2018.04 · 한국생산성본부 — 센서네트워크 기반 IoT 융합서비스 개발 (우수상)",
-  "2012.03 – 2013.03 · 학점은행제 컴퓨터공학 졸업",
-  "2004.03 – 2011.03 · 경기대학교 건축학과 중퇴",
+export const education = [
+  ["한국생산성본부", "2017.12 – 2018.04", "센서네트워크 기반 IoT 융합서비스 개발 과정 우수상"],
+  ["학점은행제", "2012.03 – 2013.03", "컴퓨터공학 졸업"],
+  ["경기대학교", "2004.03 – 2011.03", "건축학과 중퇴"],
 ];

@@ -1,47 +1,28 @@
-export type Build = {
-  slug: string;
-  title: string;
-  tagline: string;
-  result: string;
-  tags: string[];
-};
-
-// 직접 만들어 출시한 대표 빌드. slug는 _projects/<slug>.md 상세 페이지와 연결.
-// 추가 프로젝트는 추후 공유받아 이 배열에 끼워넣음.
-export const featuredBuilds: Build[] = [
+export const apps = [
   {
-    slug: "memopan",
-    title: "매모판",
-    tagline: "네이버 스마트스토어 셀러 상품 분석 SaaS",
-    result: "기획부터 구축까지 주도 · 약 2.9TB DB 무중단 운영",
-    tags: ["Java · Spring Boot", "Python · Airflow", "PostgreSQL DBA", "ClickHouse"],
+    slug: "hi-inven-ios",
+    name: "안녕재고 · iOS",
+    image: "/static/project/hi-inven-ios/01-chat-add.jpg",
+    alt: "대화로 물품을 등록하는 화면",
+    note: "재고를 한 문장으로 입력합니다. 기기 안에서 문장을 해석하고, 대화 입력을 지원하지 않는 기기에서도 재고를 관리할 수 있습니다.",
   },
   {
     slug: "price-recall",
-    title: "얼마였지?",
-    tagline: "반복 구매 상품의 '실단가'를 기록·비교하는 iOS 앱",
-    result: "기획·iOS·백엔드·운영까지 1인 풀스택 · App Store 정식 출시",
-    tags: ["SwiftUI", "Supabase", "단독 풀스택", "App Store 출시"],
+    name: "얼마였지?",
+    image: "/static/project/price-recall/02_product_detail.png",
+    alt: "상품별 구매 가격을 비교하는 화면",
+    note: "배송비와 할인을 반영한 단가로 구매 이력을 비교합니다. 상품 규격이 달라져도 지난 기록의 단가는 유지됩니다.",
   },
   {
     slug: "tiny-moments",
-    title: "작은 위로",
-    tagline: "부모를 위한 위로 카드 iOS 앱 (아이 사진 + 위로 문구)",
-    result: "착수 8일 만에 App Store 단독 출시 · 5주간 3개 버전 배포",
-    tags: ["SwiftUI", "SwiftData", "WidgetKit", "단독 출시"],
+    name: "작은 위로",
+    image: "/static/project/tiny-moments/01_main-card-v132.jpg",
+    alt: "아이 사진과 문구가 담긴 위로 카드",
+    note: "사진과 한 문장으로 남기는 육아일기입니다. 가족 사진은 기기에 보관하고, 위젯에서도 다시 볼 수 있습니다.",
   },
-  {
-    slug: "checktodo",
-    title: "CheckTodo",
-    tagline: "잠금화면 기반 할일 생산성 앱",
-    result: "혼자 개발 · 글로벌 90개국 · 사용자 12,000명",
-    tags: ["Flutter", "Firebase"],
-  },
-  {
-    slug: "hi-inven",
-    title: "안녕재고",
-    tagline: "직접 출시·운영한 재고 관리 앱",
-    result: "실사용자 1,668명 · 종료까지 책임",
-    tags: ["Django", "Next.js", "Capacitor", "AWS"],
-  },
+];
+
+export const archive = [
+  { slug: "hi-inven", name: "안녕재고 · 초기 서비스", note: "2022–2024년 누적 가입자 1,668명 · 등록 재고 29,368개" },
+  { slug: "checktodo", name: "CheckTodo", note: "운영 기간 이용자 약 12,000명 · 2023년 12월 기준 90개국에서 사용" },
 ];

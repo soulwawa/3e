@@ -4,19 +4,39 @@ import fs from "fs";
 import { remark } from "remark";
 import html from "remark-html";
 
+export type ProjectCase = {
+  id: string;
+  title: string;
+  label: string;
+  paragraphs: string[];
+  result?: string;
+};
+
+export type Project = {
+  slug?: string;
+  title?: string;
+  headline?: string;
+  imageCaption?: string;
+  date?: string;
+  description?: string;
+  site?: string;
+  period?: string;
+  skill?: { backend?: string; frontend?: string; operation?: string };
+  images?: string[];
+  link?: string;
+  content?: string;
+  cases?: ProjectCase[];
+};
+
 const postsDirectory = join(process.cwd(), "_projects");
 
-export function getPostBySlug(slug: string, fields: string[] = []) {
+export function getPostBySlug(slug: string, fields: string[] = []): Project {
   const realSlug = slug.replace(/\.md$/, "");
   const fullPath = join(postsDirectory, `${realSlug}.md`);
   const fileContents = fs.readFileSync(fullPath, "utf8");
   const { data, content } = matter(fileContents);
 
-  type Items = {
-    [key: string]: string;
-  };
-
-  const items: Items = {};
+  const items: Record<string, unknown> = {};
 
   // Ensure only the minimal needed data is exposed
   fields.forEach((field) => {
@@ -49,6 +69,6 @@ export function getAllProjects(fields: string[] = []) {
     slugs
       .map((slug) => getPostBySlug(slug, fields))
       // sort posts by date in descending order
-      .sort((post1, post2) => (post1.date > post2.date ? -1 : 1))
+      .sort((post1, post2) => ((post1.date ?? "") > (post2.date ?? "") ? -1 : 1))
   );
 }

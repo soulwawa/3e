@@ -1,60 +1,41 @@
-import { featuredWork, otherWork, education } from "@/data/work";
-import { Section, SectionHeading } from "./Section";
-import OtherWork from "./OtherWork";
+import Link from "next/link";
+import { work, education } from "@/data/work";
+import PlatformScale from "./PlatformScale";
+import { Icon } from "./Icon";
 
 export default function Work() {
   return (
-    <Section id="work">
-      <SectionHeading>Work Experience</SectionHeading>
-      <div className="space-y-5">
-        {featuredWork.map((w) => (
-          <article
-            key={w.company}
-            className="rounded-2xl border border-border bg-card p-6 sm:p-8"
-          >
-            <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-              <h3 className="text-lg font-bold">
-                {w.company}
-                <span className="font-normal text-muted"> · {w.role}</span>
-              </h3>
-              <span className="shrink-0 text-sm text-muted">{w.period}</span>
+    <section id="work" className="history">
+      <h2 id="skills" className="section-title">경력</h2>
+      <div>
+        {work.map((job) => (
+          <article className="job" key={job.id} id={job.id}>
+            <div className="employer">
+              <h3>{job.project ? (
+                <Link href={"/projects/" + job.project}>
+                  {job.company} <Icon name="arrow" className="h-4 w-4" />
+                </Link>
+              ) : job.company}</h3>
+              <p>{job.role}</p>
+              <p className="period">{job.period}</p>
             </div>
-            <p className="mt-1 text-sm font-medium text-accent">{w.project}</p>
-
-            <p className="mt-4 leading-relaxed text-muted">
-              <span className="font-semibold text-foreground">맡은 문제 </span>
-              {w.problem}
-            </p>
-            <ul className="mt-4 space-y-2">
-              {w.did.map((d, i) => (
-                <li key={i} className="flex gap-2 leading-relaxed">
-                  <span className="select-none text-accent">–</span>
-                  <span>{d}</span>
-                </li>
-              ))}
-            </ul>
-            {w.result && (
-              <p className="mt-5 rounded-xl bg-accent/10 px-4 py-3 text-sm leading-relaxed">
-                <span className="font-semibold">결과 </span>
-                {w.result}
-              </p>
-            )}
+            <div>
+              <p className="summary">{job.summary}</p>
+              {job.id === "nolbal" && <PlatformScale />}
+            </div>
           </article>
         ))}
-      </div>
-
-      <OtherWork items={otherWork} />
-
-      <div className="mt-12">
-        <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-muted">
-          Education
-        </h3>
-        <ul className="space-y-2 text-sm text-muted">
-          {education.map((e) => (
-            <li key={e}>{e}</li>
+        <details className="background">
+          <summary>교육과 학력 <Icon name="chevron" /></summary>
+          {education.map(([place, period, text]) => (
+            <div key={place} className="brief">
+              <strong>{place}</strong>
+              <span className="period">{period}</span>
+              <span>{text}</span>
+            </div>
           ))}
-        </ul>
+        </details>
       </div>
-    </Section>
+    </section>
   );
 }

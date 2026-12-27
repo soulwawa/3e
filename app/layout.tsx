@@ -11,13 +11,11 @@ export const metadata: Metadata = {
     default: `${profile.name} · ${profile.handle}`,
     template: `%s · ${profile.name}`,
   },
-  description:
-    "문제 현장에 들어가 마지막 1마일까지 직접 책임지는 백엔드·풀스택 엔지니어 고석만(3ES)의 포트폴리오.",
+  description: profile.description,
   authors: [{ name: profile.name }],
   openGraph: {
     title: `${profile.name} · ${profile.handle}`,
-    description:
-      "기획부터 설계·구현·운영·DB까지 직접 책임지는 백엔드·풀스택 엔지니어.",
+    description: profile.description,
     url: "https://www.3es.dev",
     siteName: `${profile.name} · ${profile.handle}`,
     type: "website",
@@ -55,11 +53,11 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
-      <body>
+      <body id="top">
         <Nav />
         <main>{children}</main>
         <Footer />
-        {process.env.NODE_ENV === "production" && (
+        {process.env.VERCEL_ENV === "production" && (
           <GoogleAnalytics gaId="G-1FRS4SX1ET" />
         )}
       </body>
